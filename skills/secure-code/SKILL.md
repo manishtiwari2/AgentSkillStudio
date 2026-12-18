@@ -1,6 +1,6 @@
 ---
 name: secure-code
-description: Secure Code Analysis. Trace untrusted input to sensitive sinks; check authn/authz separately; parameterize queries; validate boundaries; use safe defaults; redact secrets; 
+description: Secure Code Analysis. Trace untrusted input to sensitive sinks; check authn/authz separately; parameterize queries; validate boundaries; use safe defaults; redact secrets;
 version: 1.0.0
 category: security
 triggers: [security, vulnerability, auth, injection, secrets, OWASP]
