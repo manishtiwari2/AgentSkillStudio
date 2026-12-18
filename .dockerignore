@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+**/*.db
+**/*.log
+**/.env
+**/.env.*
+frontend/node_modules
+frontend/dist
