@@ -7,7 +7,7 @@ triggers: [security, vulnerability, auth, injection, secrets, OWASP]
 languages: [Python, JavaScript, Java, SQL]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Secure Code Analysis

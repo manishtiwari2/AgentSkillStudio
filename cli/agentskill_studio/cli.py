@@ -1,4 +1,4 @@
-"""SkillForge command line interface. Uses the local REST API by default;
+"""AgentSkill Studio command line interface. Uses the local REST API by default;
 local file commands (validate/export/install) work offline where possible.
 """
 from __future__ import annotations
@@ -10,14 +10,14 @@ from rich.table import Table
 from rich.console import Console
 
 app=typer.Typer(no_args_is_help=True,help="Discover, install, execute, and evaluate portable Agent Skills.")
-console=Console(); API=os.getenv("SKILLFORGE_API","http://localhost:8000/api/v1")
+console=Console(); API=os.getenv("AGENTSKILL_STUDIO_API","http://localhost:8000/api/v1")
 
 def request(method,path,**kwargs):
     try:
         r=httpx.request(method,API+path,timeout=180,**kwargs)
         if r.status_code>=400: raise typer.BadParameter(f"API {r.status_code}: {r.text[:1000]}")
         return r.json() if r.content else {}
-    except httpx.ConnectError as exc: raise typer.BadParameter(f"Cannot connect to SkillForge API at {API}. Start the backend or set SKILLFORGE_API.") from exc
+    except httpx.ConnectError as exc: raise typer.BadParameter(f"Cannot connect to AgentSkill Studio API at {API}. Start the backend or set AGENTSKILL_STUDIO_API.") from exc
 
 def emit(data,fmt):
     if fmt=="json": print(json.dumps(data,indent=2)); return
@@ -30,11 +30,11 @@ def emit(data,fmt):
 
 @app.command()
 def init(path:Path=typer.Argument(Path("."),help="Project directory")):
-    """Initialize SkillForge config and a portable skills folder."""
+    """Initialize AgentSkill Studio config and a portable skills folder."""
     path.mkdir(parents=True,exist_ok=True); (path/"skills").mkdir(exist_ok=True)
-    env=path/".skillforge.json"
+    env=path/".agentskill-studio.json"
     if not env.exists(): env.write_text(json.dumps({"api":"http://localhost:8000/api/v1","skills_dir":"./skills"},indent=2)+"\n")
-    print(f"[green]Initialized[/green] SkillForge project at {path.resolve()}\nConfig: {env}")
+    print(f"[green]Initialized[/green] AgentSkill Studio project at {path.resolve()}\nConfig: {env}")
 
 @app.command("list")
 def list_skills(category:str=typer.Option("","--category"),fmt:str=typer.Option("table","--format")):

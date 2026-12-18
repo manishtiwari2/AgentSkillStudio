@@ -7,7 +7,7 @@ triggers: [SQL, query, index, explain, database, slow query]
 languages: [SQL, PostgreSQL, MySQL]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # SQL Query Optimization

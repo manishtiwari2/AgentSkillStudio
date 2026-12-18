@@ -7,7 +7,7 @@ triggers: [CI, CD, GitHub Actions, workflow, deploy]
 languages: [GitHub Actions]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # CI/CD Pipeline Generation

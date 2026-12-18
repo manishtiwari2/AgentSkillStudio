@@ -1,4 +1,4 @@
-"""Initial normalized SkillForge schema.
+"""Initial normalized AgentSkill Studio schema.
 Revision ID: 0001_initial
 """
 from alembic import op

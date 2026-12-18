@@ -7,7 +7,7 @@ frontmatter. Progressive disclosure is supported at load time:
 - Level 2: full body instructions
 - Level 3: supporting files under ``references/`` (loaded on demand)
 
-Platform-specific metadata (e.g. SkillForge benchmark scores) is kept separate
+Platform-specific metadata (e.g. AgentSkill Studio benchmark scores) is kept separate
 from the portable spec and never written back into SKILL.md.
 """
 

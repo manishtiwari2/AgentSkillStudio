@@ -7,7 +7,7 @@ triggers: [Docker, container, Dockerfile, image, compose]
 languages: [Docker, Python, Node.js]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Docker Containerization

@@ -7,7 +7,7 @@ triggers: [REST, API, endpoint, HTTP, FastAPI, Flask]
 languages: [Python, TypeScript]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # REST API Development

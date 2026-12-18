@@ -1,4 +1,4 @@
-"""SQLAlchemy models for SkillForge.
+"""SQLAlchemy models for AgentSkill Studio.
 
 Normalized schema: skills → skill_versions; benchmark tasks → experiments →
 runs; executions → logs; optimization candidates → skill versions.

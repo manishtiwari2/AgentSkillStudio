@@ -1,5 +1,5 @@
 from typer.testing import CliRunner
-from skillforge.cli import app
+from agentskill_studio.cli import app
 
 runner=CliRunner()
 def test_help_lists_commands():
@@ -8,7 +8,7 @@ def test_help_lists_commands():
 
 def test_init_creates_config_and_skills_dir(tmp_path):
  result=runner.invoke(app,['init',str(tmp_path)])
- assert result.exit_code==0 and (tmp_path/'.skillforge.json').exists() and (tmp_path/'skills').is_dir()
+ assert result.exit_code==0 and (tmp_path/'.agentskill-studio.json').exists() and (tmp_path/'skills').is_dir()
 
 def test_create_makes_valid_skill_folder(tmp_path):
  result=runner.invoke(app,['create','tiny-check','--dir',str(tmp_path)])

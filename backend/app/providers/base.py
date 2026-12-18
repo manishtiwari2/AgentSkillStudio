@@ -2,7 +2,7 @@
 
 Different providers have different tool-calling capabilities; this interface
 deliberately exposes only the common denominator (text generation with usage
-accounting). Tool use is executed by SkillForge's sandbox, not by the model.
+accounting). Tool use is executed by AgentSkill Studio's sandbox, not by the model.
 """
 
 from __future__ import annotations

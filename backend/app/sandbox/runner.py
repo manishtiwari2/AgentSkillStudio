@@ -22,7 +22,7 @@ def run_files(files:dict[str,str], command:list[str], timeout:int|None=None) -> 
     backend=settings.sandbox_backend
     if backend=="docker" and not docker_ok: raise SandboxError("Docker requested but binary unavailable")
     use_docker=(backend=="docker" or (backend=="auto" and docker_ok))
-    with tempfile.TemporaryDirectory(prefix="skillforge-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="agentskill-studio-") as tmp:
         root=Path(tmp)
         # The container runs as UID 65534 and needs read/execute access to the
         # ephemeral root; it still receives a read-only bind mount.
@@ -33,8 +33,8 @@ def run_files(files:dict[str,str], command:list[str], timeout:int|None=None) -> 
         if use_docker:
             # Mount only the temporary workspace read-only; disable network and
             # drop capabilities. The container receives no host secrets/socket.
-            image=os.getenv("SKILLFORGE_SANDBOX_IMAGE","skillforge-sandbox:latest")
-            container_name=f"skillforge-sandbox-{uuid.uuid4().hex}"
+            image=os.getenv("AGENTSKILL_STUDIO_SANDBOX_IMAGE","agentskill-studio-sandbox:latest")
+            container_name=f"agentskill-studio-sandbox-{uuid.uuid4().hex}"
             cmd=["docker","run","--rm","--name",container_name,"--network=none","--read-only","--cap-drop=ALL","--security-opt=no-new-privileges","--pids-limit=64",f"--memory={settings.sandbox_memory_mb}m",f"--cpus={settings.sandbox_cpus}","--user","65534:65534","--tmpfs","/tmp:rw,noexec,nosuid,size=64m","-v",f"{root}:/workspace:ro","-w","/workspace",image,*command]
         else:
             # Warning: local execution has access to the host user and is not safe for untrusted code.

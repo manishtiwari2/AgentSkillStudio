@@ -1,6 +1,6 @@
 # Architecture and Data Model
 
-SkillForge is a modular monolith to keep local operation low-friction while separating domain responsibilities.
+AgentSkill Studio is a modular monolith to keep local operation low-friction while separating domain responsibilities.
 
 ## Packages
 

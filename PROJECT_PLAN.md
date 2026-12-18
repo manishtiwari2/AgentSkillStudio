@@ -1,10 +1,10 @@
-# SkillForge — Project Plan
+# AgentSkill Studio — Project Plan
 
 **Version:** 1.0 · **Date:** 2026-12-18 · **License:** MIT
 
 ## 1. Vision
 
-SkillForge is an open-source ecosystem of reusable, tested, and optimized **Agent Skills**
+AgentSkill Studio is an open-source ecosystem of reusable, tested, and optimized **Agent Skills**
 that measurably improve AI coding agents. Its primary differentiator is an automated
 evaluation engine that proves — with executable tests, not vibes — whether a skill
 genuinely improves agent performance.
@@ -59,7 +59,7 @@ Developer Task
 - [x] 10 production-quality skills with examples, fixtures, failure scenarios, acceptance criteria
 - [x] Skill registry API (CRUD, search, validate, import/export)
 - [x] Recommendation engine (keyword/metadata ranking + explanation)
-- [x] CLI (`skillforge`): init, list, search, install, uninstall, create, validate, run, benchmark, compare, optimize, export
+- [x] CLI (`agentskill-studio`): init, list, search, install, uninstall, create, validate, run, benchmark, compare, optimize, export
 - [x] Mock provider + OpenAI/Anthropic/Gemini/Ollama adapters
 
 ### Phase 3 — Primary differentiator 🟡 Implemented; Docker not verified
@@ -102,7 +102,7 @@ Developer Task
 
 ## 6. Known limitations
 
-- Docker sandbox requires a Docker daemon and prebuilt `skillforge-sandbox:latest`; local fallback is **not** a security boundary (documented in SECURITY.md).
+- Docker sandbox requires a Docker daemon and prebuilt `agentskill-studio-sandbox:latest`; local fallback is **not** a security boundary (documented in SECURITY.md).
 - Real LLM providers need user-supplied API keys; adapters are implemented but only mock is exercised here.
 - Benchmark endpoint uses a bounded process-local queue; Celery/Redis durable orchestration is not yet wired. Cancellation is cooperative and process-local.
 - Semantic recommendation is not implemented; keyword/metadata ranking is active.

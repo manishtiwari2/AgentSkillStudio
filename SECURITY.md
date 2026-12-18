@@ -2,7 +2,7 @@
 
 ## Supported deployment
 
-SkillForge is currently designed for **single-user local development**. It has no authentication or authorization and must not be exposed as a public multi-user service. Do not bind the API to an untrusted network. Before hosted/public deployment, implement authentication, object-level authorization, tenant isolation, quotas, audit controls, and a hardened isolated worker environment.
+AgentSkill Studio is currently designed for **single-user local development**. It has no authentication or authorization and must not be exposed as a public multi-user service. Do not bind the API to an untrusted network. Before hosted/public deployment, implement authentication, object-level authorization, tenant isolation, quotas, audit controls, and a hardened isolated worker environment.
 
 ## Reporting a vulnerability
 
