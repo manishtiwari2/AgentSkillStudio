@@ -15,7 +15,7 @@ from app.services.benchmark import run_benchmark
 from app.core.security import redact_secrets
 import datetime as dt
 
-_executor=ThreadPoolExecutor(max_workers=2,thread_name_prefix="skillforge-benchmark")
+_executor=ThreadPoolExecutor(max_workers=2,thread_name_prefix="agentskill-studio-benchmark")
 _events:dict[int,Event]={}
 _lock=Lock()
 

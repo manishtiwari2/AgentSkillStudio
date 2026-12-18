@@ -13,13 +13,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    app_name: str = "SkillForge"
+    app_name: str = "AgentSkill Studio"
     app_version: str = "1.0.0"
     api_prefix: str = "/api/v1"
     debug: bool = False
 
     # Database: PostgreSQL in production (Docker Compose), SQLite for local dev.
-    database_url: str = "sqlite:///./skillforge.db"
+    database_url: str = "sqlite:///./agentskill_studio.db"
 
     # Background jobs (optional at runtime — see ADR-006).
     redis_url: str = "redis://localhost:6379/0"

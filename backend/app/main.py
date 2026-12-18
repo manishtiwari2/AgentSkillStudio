@@ -1,4 +1,4 @@
-"""SkillForge FastAPI application and versioned REST API."""
+"""AgentSkill Studio FastAPI application and versioned REST API."""
 from __future__ import annotations
 import asyncio, datetime as dt, os
 from pathlib import Path
@@ -25,7 +25,7 @@ from app.sandbox.runner import run_files
 from app.services.optimizer import propose_candidate
 
 settings=get_settings()
-app=FastAPI(title="SkillForge API",version=settings.app_version,description="Developer Agent Skills & Evaluation Platform")
+app=FastAPI(title="AgentSkill Studio API",version=settings.app_version,description="Developer Agent Skills & Evaluation Platform")
 origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(CORSMiddleware,allow_origins=origins,allow_origin_regex=r"https://[0-9]+-[a-zA-Z0-9-]+\.e2b\.app",allow_credentials=False,allow_methods=["GET","POST","PUT","PATCH","DELETE","OPTIONS"],allow_headers=["*"])
 register_exception_handlers(app)
@@ -60,7 +60,7 @@ def startup():
     finally: db.close()
 
 @app.get("/health")
-def health(): return {"status":"ok","service":"skillforge-api","version":settings.app_version}
+def health(): return {"status":"ok","service":"agentskill-studio-api","version":settings.app_version}
 
 @app.get(settings.api_prefix+"/skills")
 def skills(q:str="",category:str="",limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),db:Session=Depends(get_db)):
@@ -128,7 +128,7 @@ def create_benchmark(payload:BenchmarkCreate,db:Session=Depends(get_db)):
     if payload.skill_version_id and not sv: raise validation_error("Unknown skill version")
     try: provider=get_provider(payload.provider)
     except ValueError as exc: raise validation_error(str(exc)) from exc
-    exp=BenchmarkExperiment(name=payload.name or f"{task.slug} · {payload.provider}",task_id=task.id,skill_version_id=sv.id if sv else None,config={"provider":payload.provider,"model":payload.model or provider.default_model(),"repeats":payload.repeats,"task_split":task.split,"sandbox_timeout_seconds":settings.sandbox_timeout_seconds,"environment":"SkillForge benchmark runner","demonstration":payload.provider=="mock"},status="queued")
+    exp=BenchmarkExperiment(name=payload.name or f"{task.slug} · {payload.provider}",task_id=task.id,skill_version_id=sv.id if sv else None,config={"provider":payload.provider,"model":payload.model or provider.default_model(),"repeats":payload.repeats,"task_split":task.split,"sandbox_timeout_seconds":settings.sandbox_timeout_seconds,"environment":"AgentSkill Studio benchmark runner","demonstration":payload.provider=="mock"},status="queued")
     db.add(exp); db.commit(); db.refresh(exp)
     submit_benchmark(exp.id,task.slug,sv.id if sv else None,payload.repeats,payload.provider,payload.model,payload.name)
     return {"experiment_id":exp.id,"name":exp.name,"status":"queued","status_url":f"{settings.api_prefix}/benchmarks/{exp.id}","cancellation_url":f"{settings.api_prefix}/benchmarks/{exp.id}/cancel","demonstration":payload.provider=="mock"}

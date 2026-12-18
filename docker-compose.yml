@@ -1,14 +1,15 @@
+name: agentskill-studio
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: skillforge
-      POSTGRES_USER: skillforge
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillforge-local-only}
+      POSTGRES_DB: agentskill_studio
+      POSTGRES_USER: agentskill_studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agentskill-studio-local-only}
     volumes: ["postgres_data:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U skillforge -d skillforge"]
+      test: ["CMD-SHELL", "pg_isready -U agentskill_studio -d agentskill_studio"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -23,7 +24,7 @@ services:
       dockerfile: docker/Dockerfile.backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg://skillforge:${POSTGRES_PASSWORD:-skillforge-local-only}@db:5432/skillforge
+      DATABASE_URL: postgresql+psycopg://agentskill_studio:${POSTGRES_PASSWORD:-agentskill-studio-local-only}@db:5432/agentskill_studio
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: http://localhost:5173,http://localhost:8000
       SANDBOX_BACKEND: auto

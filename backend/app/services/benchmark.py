@@ -29,7 +29,7 @@ def run_benchmark(db:Session,task_slug:str,skill_version_id:int|None=None,repeat
     experiment=db.get(BenchmarkExperiment,experiment_id) if experiment_id else None
     if experiment_id and not experiment: raise ValueError(f"Unknown benchmark experiment id: {experiment_id}")
     if experiment is None:
-        experiment=BenchmarkExperiment(name=name or f"{task.slug} · {provider_name}",task_id=task.id,skill_version_id=sv.id if sv else None,config={"provider":provider_name,"model":model,"repeats":repeats,"task_split":task.split,"sandbox_timeout_seconds":60,"environment":"SkillForge benchmark runner"},status="running"); db.add(experiment); db.commit(); db.refresh(experiment)
+        experiment=BenchmarkExperiment(name=name or f"{task.slug} · {provider_name}",task_id=task.id,skill_version_id=sv.id if sv else None,config={"provider":provider_name,"model":model,"repeats":repeats,"task_split":task.split,"sandbox_timeout_seconds":60,"environment":"AgentSkill Studio benchmark runner"},status="running"); db.add(experiment); db.commit(); db.refresh(experiment)
     else:
         experiment.status="running"; db.commit()
     provider=get_provider(provider_name)

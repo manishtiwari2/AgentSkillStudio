@@ -6,7 +6,8 @@ import pytest, time
 def client():
  with TestClient(app) as c: yield c
 
-def test_health(client): assert client.get('/health').json()['status']=='ok'
+def test_health(client):
+ data=client.get('/health').json(); assert data['status']=='ok' and data['service']=='agentskill-studio-api'
 
 def test_list_skills_has_ten(client):
  r=client.get('/api/v1/skills'); assert r.status_code==200 and len(r.json()['items'])>=10

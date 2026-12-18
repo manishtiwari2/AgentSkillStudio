@@ -16,12 +16,12 @@ jobs:
       - run: python -m pytest tests -q
         working-directory: backend
         env:
-          DATABASE_URL: sqlite:////tmp/skillforge-ci.db
+          DATABASE_URL: sqlite:////tmp/agentskill-studio-ci.db
           SANDBOX_BACKEND: local
       - run: python scripts/validate_skills.py
       - run: pip install -e ./cli
       - run: python -m pytest cli/tests -q
-      - run: docker build -f docker/Dockerfile.sandbox -t skillforge-sandbox:latest .
+      - run: docker build -f docker/Dockerfile.sandbox -t agentskill-studio-sandbox:latest .
       - name: Smoke-test the Docker sandbox
         working-directory: backend
         env:

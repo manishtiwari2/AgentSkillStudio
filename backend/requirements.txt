@@ -1,4 +1,4 @@
-# SkillForge backend dependencies (stable, pinned ranges)
+# AgentSkill Studio backend dependencies (stable, pinned ranges)
 fastapi>=0.110,<1.0
 uvicorn[standard]>=0.29,<1.0
 pydantic>=2.6,<3.0
