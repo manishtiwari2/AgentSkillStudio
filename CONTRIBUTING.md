@@ -5,10 +5,9 @@ Thanks for helping improve portable agent skills and the evidence around them.
 ## Development setup
 
 1. Fork and clone the repository.
-2. Install backend dependencies (`cd backend && pip install -r requirements.txt`).
-3. Start API with `uvicorn app.main:app --reload`.
-4. Install/run frontend (`cd frontend && npm ci && npm run dev`).
-5. Run backend tests (`cd backend && python -m pytest tests -q`) and frontend build before PR.
+2. Follow the [local development setup](README.md#option-2--local-development) to install the API, CLI, and dashboard.
+3. Create a feature branch for your contribution.
+4. Run the [development and test commands](README.md#development-and-tests) before opening a pull request.
 
 ## Contributing a skill
 
