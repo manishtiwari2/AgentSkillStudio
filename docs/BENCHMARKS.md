@@ -15,14 +15,14 @@ Each repetition runs baseline then skill-assisted with the same provider, model,
 - Latency: provider latency plus sandbox wall time.
 - Input/output token counts: provider-reported when available, text estimate otherwise.
 - Cost: provider-reported estimate; current adapters may report 0 because pricing is not embedded. Zero must be interpreted as unknown/unpriced.
-- Retries: current synchronous MVP records the observed retries (currently zero; no silent retry loop).
+- Retries: benchmark runs record the observed retry count. The current benchmark runner attempts each provider call once.
 - Static/security findings: can be added as evaluator metrics; not fabricated when no evaluator runs.
 
 All statuses are retained. Aggregate success rate denominator includes failures and timeouts. Percent difference is null when baseline is zero; absolute difference remains. Reports also pair runs by explicit repetition index and compute per-pair assisted-minus-baseline deltas plus a deterministic 95% percentile-bootstrap interval for the mean delta. The interval is omitted for fewer than two pairs; even above that, small-sample intervals are descriptive and unstable, not a significance test. Seed and resample count are recorded in the report methodology.
 
 ## Dataset splits and reliability
 
-Each `BenchmarkTask` is tagged `dev` or `heldout`; use dev for authoring and held-out for validation. Do not publish a skill based on one dev task. Repeat real-model trials and report sample size; the current report includes paired run count but does not yet compute confidence intervals or significance tests.
+Each `BenchmarkTask` is tagged `dev` or `heldout`; use dev for authoring and held-out for validation. Repeat real-model trials, evaluate on held-out fixtures, and report the sample size. The report includes paired run count and descriptive bootstrap intervals for two or more complete pairs. Formal significance tests remain outside the current implementation.
 
 ## Limitations
 
