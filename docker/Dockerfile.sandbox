@@ -2,6 +2,6 @@
 # This controlled image includes only test tools required by bundled fixtures.
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
-RUN pip install --no-cache-dir 'pytest>=8,<9' 'Flask>=3.1,<4'
+RUN pip install --no-cache-dir 'pytest>=9.0.3,<10' 'Flask>=3.1,<4'
 USER 65534:65534
 WORKDIR /workspace

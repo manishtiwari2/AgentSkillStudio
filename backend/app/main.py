@@ -97,7 +97,7 @@ def deprecate_skill(slug:str,db:Session=Depends(get_db)):
     db.commit(); return {"slug":slug,"status":"deprecated"}
 
 @app.get(settings.api_prefix+"/skills/{slug}")
-def skill_detail(slug:str,db:Session=Depends(get_db)): 
+def skill_detail(slug:str,db:Session=Depends(get_db)):
     s=get_skill(db,slug); d=as_dict(s); d["body"]=s.latest_version.body if s.latest_version else ""; d["frontmatter"]=s.latest_version.frontmatter if s.latest_version else {}; return d
 
 @app.post(settings.api_prefix+"/skills/{slug}/versions",status_code=201)
@@ -156,7 +156,7 @@ def cancel_experiment(experiment_id:int,db:Session=Depends(get_db)):
     return {"experiment_id":experiment_id,"status":"cancellation_requested" if accepted else "cancelled","cooperative":True,"note":"An active provider or sandbox call is allowed to finish before cancellation takes effect."}
 
 @app.get(settings.api_prefix+"/benchmarks/compare")
-def benchmark_compare(experiment_id:int,db:Session=Depends(get_db)): 
+def benchmark_compare(experiment_id:int,db:Session=Depends(get_db)):
     from app.models import BenchmarkReport
     report=db.scalar(select(BenchmarkReport).where(BenchmarkReport.experiment_id==experiment_id))
     if not report: raise not_found("Benchmark report")
