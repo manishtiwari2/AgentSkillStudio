@@ -1,0 +1,3 @@
+import {describe,it,expect,vi} from 'vitest';import {render,screen} from '@testing-library/react';import App from './App';
+vi.stubGlobal('fetch',vi.fn(async (url:string)=>({ok:true,json:async()=>String(url).includes('dashboard/stats')?{total_skills:0,benchmark_runs:0,success_rate:null,avg_test_pass_rate:null,avg_tokens:null,avg_latency_ms:null,avg_cost_usd:null,demonstration:false,message:'No benchmark results yet'}:{items:[]}})));
+describe('SkillForge dashboard',()=>{it('renders overview and empty-state CTA without fabricated metrics',async()=>{render(<App/>);expect(await screen.findByText('Dashboard overview')).toBeTruthy();expect((await screen.findAllByText('No benchmark results yet')).length).toBeGreaterThan(0);});});
