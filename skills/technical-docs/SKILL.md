@@ -7,7 +7,7 @@ triggers: [documentation, README, API docs, architecture, tutorial]
 languages: [Markdown, Python, TypeScript]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Technical Documentation Generation

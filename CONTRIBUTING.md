@@ -1,4 +1,4 @@
-# Contributing to SkillForge
+# Contributing to AgentSkill Studio
 
 Thanks for helping improve portable agent skills and the evidence around them.
 
@@ -20,9 +20,9 @@ Required:
 - Realistic example, failure cases, and measurable acceptance criteria.
 - No credentials, unsafe commands, or instruction to bypass system/security policy.
 - An associated test fixture or executable acceptance task where possible.
-- Validate locally with `skillforge validate path/to/SKILL.md`.
+- Validate locally with `agentskill-studio validate path/to/SKILL.md`.
 
-Avoid broad prompt padding. Skills should be helpful to agents without SkillForge too.
+Avoid broad prompt padding. Skills should be helpful to agents without AgentSkill Studio too.
 
 ## Benchmark changes
 

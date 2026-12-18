@@ -7,7 +7,7 @@ triggers: [Spring, Boot, Java, JPA, REST controller]
 languages: [Java, Spring Boot]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Java Spring Boot Development

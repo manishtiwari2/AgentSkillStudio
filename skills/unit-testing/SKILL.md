@@ -7,7 +7,7 @@ triggers: [pytest, vitest, unit test, test coverage, edge case]
 languages: [Python, JavaScript, Java]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Automated Unit Test Generation

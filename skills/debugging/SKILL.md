@@ -7,7 +7,7 @@ triggers: [bug, defect, traceback, debugging, crash, regression]
 languages: [Python, JavaScript, Java]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Intelligent Bug Detection and Debugging

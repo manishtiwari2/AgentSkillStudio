@@ -1,14 +1,14 @@
-# SkillForge
+# AgentSkill Studio
 
 **Developer Agent Skills & Evaluation Platform** · MIT license
 
-> Reusable, portable agent skills are useful only when we can show that they help. SkillForge combines an open `SKILL.md` registry with a reproducible benchmark engine that compares an agent on the same task **with and without** a skill, using executable tests as the primary outcome.
+> Reusable, portable agent skills are useful only when we can show that they help. AgentSkill Studio combines an open `SKILL.md` registry with a reproducible benchmark engine that compares an agent on the same task **with and without** a skill, using executable tests as the primary outcome.
 
-SkillForge is a local-first modular monolith. It can run offline using its deterministic mock provider. Mock results are labeled **demonstration**; they are not results from a real model. Real provider adapters are opt-in and require your own API key.
+AgentSkill Studio is a local-first modular monolith. It can run offline using its deterministic mock provider. Mock results are labeled **demonstration**; they are not results from a real model. Real provider adapters are opt-in and require your own API key.
 
 ## Problem and differentiator
 
-Coding agents often repeat the same reasoning mistakes, omit edge cases, and skip verification. Skills can standardize workflows, but a longer instruction is not automatically a better instruction. SkillForge stores portable instructions and evaluates their effect under controlled conditions:
+Coding agents often repeat the same reasoning mistakes, omit edge cases, and skip verification. Skills can standardize workflows, but a longer instruction is not automatically a better instruction. AgentSkill Studio stores portable instructions and evaluates their effect under controlled conditions:
 
 - **Baseline:** task with no additional skill.
 - **Skill-assisted:** same task, provider, model, tool permissions, sandbox timeout, tests, and environment record, with one selected skill version.
@@ -131,7 +131,7 @@ Copy `.env.example`. Settings are loaded from environment; provider credentials 
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///./skillforge.db` | Use `postgresql+psycopg://...` for Postgres. |
+| `DATABASE_URL` | `sqlite:///./agentskill_studio.db` | Use `postgresql+psycopg://...` for Postgres. |
 | `OPENAI_API_KEY` | unset | Enable OpenAI adapter. |
 | `ANTHROPIC_API_KEY` | unset | Enable Anthropic adapter. |
 | `GEMINI_API_KEY` | unset | Enable Gemini adapter. |
@@ -150,28 +150,28 @@ Install editable from repository root:
 
 ```bash
 pip install -e ./cli
-skillforge --help
-skillforge list
-skillforge search "python debugging"
-skillforge install debugging --dir .agent/skills
-skillforge create my-deploy-skill
-skillforge validate skills/debugging/SKILL.md
-skillforge run "Fix the off-by-one in pagination" --skill debugging --provider mock
-skillforge benchmark fix-off-by-one-pagination --skill debugging --repeats 3 --provider mock
-skillforge compare 1
-skillforge optimize debugging
-skillforge export debugging --output ./exports
+agentskill-studio --help
+agentskill-studio list
+agentskill-studio search "python debugging"
+agentskill-studio install debugging --dir .agent/skills
+agentskill-studio create my-deploy-skill
+agentskill-studio validate skills/debugging/SKILL.md
+agentskill-studio run "Fix the off-by-one in pagination" --skill debugging --provider mock
+agentskill-studio benchmark fix-off-by-one-pagination --skill debugging --repeats 3 --provider mock
+agentskill-studio compare 1
+agentskill-studio optimize debugging
+agentskill-studio export debugging --output ./exports
 ```
 
-Set `SKILLFORGE_API=http://localhost:8000/api/v1` to target a non-default API. CLI commands that need the registry require the API to be running; `init`, `create`, and local `validate` are file-oriented.
+Set `AGENTSKILL_STUDIO_API=http://localhost:8000/api/v1` to target a non-default API. CLI commands that need the registry require the API to be running; `init`, `create`, and local `validate` are file-oriented.
 
 ## Skill authoring tutorial
 
-1. `skillforge create my-skill` creates a folder with `SKILL.md`.
+1. `agentskill-studio create my-skill` creates a folder with `SKILL.md`.
 2. Keep portable frontmatter in the file: `name`, `description`, `version` (semver), category, triggers, language/framework hints, license.
 3. Write task-focused instructions with workflow, examples, edge cases, and measurable validation criteria. Avoid generic filler.
 4. Add fixtures/references in sibling files only when necessary; progressively disclose those details.
-5. Run `skillforge validate skills/my-skill/SKILL.md` and commit skill-specific tests/fixtures.
+5. Run `agentskill-studio validate skills/my-skill/SKILL.md` and commit skill-specific tests/fixtures.
 6. Import/publish via registry API; run both development and held-out benchmark tasks.
 7. Open a contribution PR with the actual experiment report and limitations. A benchmark win on one task is not sufficient evidence to publish an optimization.
 
@@ -228,7 +228,7 @@ curl -s http://localhost:8000/api/v1/skills/recommend \
 
 # Run a paired benchmark (one baseline + one assisted run)
 curl -s http://localhost:8000/api/v1/skills/debugging | python -m json.tool
-skillforge benchmark fix-off-by-one-pagination --skill debugging --repeats 1 --provider mock
+agentskill-studio benchmark fix-off-by-one-pagination --skill debugging --repeats 1 --provider mock
 
 # Inspect persisted dashboard metrics and experiment report
 curl -s http://localhost:8000/api/v1/dashboard/stats | python -m json.tool
@@ -267,11 +267,11 @@ Read [SECURITY.md](SECURITY.md) before exposing any service. See [CONTRIBUTING.m
 ## Repository layout
 
 ```text
-skillforge/
+AgentSkillStudio/
 ├── backend/app/{api,core,models,schemas,services,providers,sandbox,evaluation,workers}/
 ├── backend/migrations/       # Alembic schema history
 ├── backend/tests/            # API, metrics, parser/security, sandbox tests
-├── cli/skillforge/            # Typer CLI
+├── cli/agentskill_studio/     # Typer CLI
 ├── frontend/src/              # React + TypeScript dashboard
 ├── skills/                    # 10 portable SKILL.md packages
 ├── benchmarks/                # Dataset/evaluator extension point

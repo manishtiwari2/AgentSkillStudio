@@ -7,7 +7,7 @@ triggers: [review, refactor, maintainability, code quality, readability]
 languages: [Python, TypeScript, Java]
 frameworks: []
 license: MIT
-author: SkillForge contributors
+author: AgentSkill Studio contributors
 ---
 
 # Code Review and Refactoring
