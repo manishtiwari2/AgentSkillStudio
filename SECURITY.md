@@ -31,4 +31,4 @@ Do not file exploitable details in a public issue. Contact the repository mainta
 
 ## Dependency updates
 
-Dependabot is enabled; CI runs Python dependency vulnerability scanning and skill validation. Review dependency updates before merging. A clean scan is not a security guarantee.
+CI runs Python and npm dependency vulnerability audits, skill validation, and Docker smoke checks. Review dependency updates before merging. These checks cover known advisories and tested behavior.
