@@ -26,6 +26,7 @@ Last updated: 2026-12-18
 - `skillforge --help` → CLI installed and command group verified.
 - Docker sandbox image built successfully; a non-root container ran a test fixture and the timeout cleanup check passed. `docker compose config --quiet` passed.
 - All six bundled benchmark tasks ran with the deterministic mock provider in Docker. Every skill-assisted condition passed its fixture tests; baseline failures were retained in the reports. The CI workflow also checks full Compose startup and the dashboard API proxy.
+- Full Compose startup passed using alternate local ports because port 8000 was occupied. PostgreSQL and Redis started, API health and dashboard returned HTTP 200, and the dashboard proxy returned all ten seeded skills.
 
 ## Remaining gaps / limitations
 
@@ -35,4 +36,4 @@ Last updated: 2026-12-18
 - Registry supports create/read/update/import/soft-deprecate/version creation; no role-based publication permissions or full delete cascade.
 - Benchmark corpus has six starter tasks, not all skill areas; SQL/Docker checks are mostly static. Add richer held-out fixtures before drawing general conclusions.
 - Provider pricing is not embedded; `0.0` means unpriced/not estimated, not free. Static/security evaluators, semantic recommendation, LLM-as-judge, and confidence intervals are not implemented.
-- Coverage target ≥80%, Playwright E2E, real provider tests, Docker security integration tests, and Compose startup remain unverified.
+- Coverage target ≥80%, Playwright E2E, real provider tests, and comprehensive Docker security integration tests remain unverified.
