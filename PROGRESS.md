@@ -25,6 +25,7 @@ Last updated: 2026-12-18
 - Paired benchmark analytics now match runs by repeat ID and report per-run deltas plus deterministic bootstrap 95% intervals (suppressed for n<2); validated with repeatability and single-sample tests. A smoke experiment **#6** verified report persistence and API output at n=2. Intervals are explicitly caveated as descriptive, not hypothesis tests, and may be deceptively narrow with tiny samples.
 - `skillforge --help` → CLI installed and command group verified.
 - Docker sandbox image built successfully; a non-root container ran a test fixture and the timeout cleanup check passed. `docker compose config --quiet` passed.
+- All six bundled benchmark tasks ran with the deterministic mock provider in Docker. Every skill-assisted condition passed its fixture tests; baseline failures were retained in the reports. The CI workflow also checks full Compose startup and the dashboard API proxy.
 
 ## Remaining gaps / limitations
 
