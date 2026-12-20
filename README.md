@@ -185,7 +185,36 @@ The offline mock provider works without configuration. The API also includes ada
 | `AGENTSKILL_STUDIO_SANDBOX_IMAGE` | Optional custom sandbox image |
 | `AGENTSKILL_STUDIO_API` | CLI API URL override |
 
-For local runs, export credentials in the API terminal. For Compose, use a root `.env` file. The browser dashboard uses the mock provider for its built-in execution and benchmark workflows. Select real providers through the CLI or API with your own credentials. Cost values of zero can indicate missing price estimates.
+For local runs, export credentials in the API terminal. For Compose, use a root `.env` file. The browser dashboard uses the mock provider for its built-in execution and benchmark workflows. Select real providers through the CLI or API with your own credentials.
+
+### Optional cost estimates
+
+Set `PROVIDER_PRICING_JSON` in the API and worker environments (or the Compose
+`.env`). Supply **USD per million tokens** from your own rate sheet. Illustrative
+values only, not live prices:
+
+```sh
+export PROVIDER_PRICING_JSON='{"openai":{"example-model":{"input":2,"output":4}},"ollama":{"local-example":{"input":0,"output":0}}}'
+```
+
+Keys are `openai`, `anthropic`, `gemini` or `ollama`, then the exact model ID
+returned by the provider (requested/default ID if omitted). Both rates must be
+finite nonnegative numbers. The estimate is `(input tokens × input rate + output
+tokens × output rate) / 1000000`. This is not an invoice: it excludes special
+pricing such as caching, tool charges and retries. Benchmark details include the
+resolved model and rates in `metrics.rates_per_million` alongside token counts.
+
+Missing or invalid rates or incomplete reported usage give `null`, not zero.
+Rough token counts still appear but are never priced. Cost averages and paired
+comparisons require complete estimates. Free rates and the demonstration mock
+can return zero. Upgrade existing databases with `alembic upgrade head` from
+`backend` before starting the API. Historical report snapshots retain their old
+zero placeholders; rerun to generate new reports.
+
+Run `python -m pytest tests/test_provider_contracts.py -q` from `backend` for
+credential-free HTTP contract checks. Failed executions return HTTP 502 with
+`error.code=provider_error` and an execution ID after retries; asynchronous
+benchmarks retain failed runs.
 
 ## Development and tests
 
@@ -223,7 +252,7 @@ AgentSkillStudio/
 
 AgentSkill Studio is a local-first, single-user early-stage project. The mock workflow, automated tests, migrations, Docker sandbox, and Compose startup have been verified.
 
-Current areas for development include reliable distributed benchmark jobs, additional held-out benchmark fixtures, provider pricing and real-model integration tests, authentication, stronger execution isolation, and end-to-end browser test coverage.
+Current areas for development include reliable distributed benchmark jobs, additional held-out benchmark fixtures, live provider integration tests, authentication, stronger execution isolation, and end-to-end browser test coverage.
 
 Before deploying beyond local development, read the [security policy](SECURITY.md). The API currently has no authentication or tenant isolation.
 

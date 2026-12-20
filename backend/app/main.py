@@ -19,8 +19,8 @@ from app.services.datasets import seed_tasks
 from app.services.benchmark import run_benchmark
 from app.services.jobs import submit_benchmark,cancel_benchmark,mark_interrupted_jobs
 from app.providers import PROVIDERS,get_provider
-from app.providers.base import ProviderRequest
-from app.evaluation.metrics import summarize_runs
+from app.providers.base import ProviderRequest, ProviderError
+from app.evaluation.metrics import summarize_runs, mean_cost
 from app.sandbox.runner import run_files
 from app.services.optimizer import propose_candidate
 
@@ -143,7 +143,7 @@ def benchmark_detail(experiment_id:int,db:Session=Depends(get_db)):
     e=db.get(BenchmarkExperiment,experiment_id)
     if not e: raise not_found("Benchmark experiment")
     runs=db.scalars(select(BenchmarkRun).where(BenchmarkRun.experiment_id==e.id).order_by(BenchmarkRun.id)).all()
-    return {"id":e.id,"name":e.name,"task_slug":e.task.slug,"status":e.status,"config":e.config,"runs":[{"id":r.id,"condition":r.condition,"status":r.status,"success":r.success,"test_pass_rate":r.test_pass_rate,"input_tokens":r.input_tokens,"output_tokens":r.output_tokens,"latency_ms":r.latency_ms,"cost_usd":r.estimated_cost_usd,"error":r.error,"metrics":r.metrics} for r in runs]}
+    return {"id":e.id,"name":e.name,"task_slug":e.task.slug,"status":e.status,"config":e.config,"runs":[{"id":r.id,"provider":r.provider,"model":r.model,"condition":r.condition,"status":r.status,"success":r.success,"test_pass_rate":r.test_pass_rate,"input_tokens":r.input_tokens,"output_tokens":r.output_tokens,"latency_ms":r.latency_ms,"cost_usd":r.estimated_cost_usd,"error":r.error,"metrics":r.metrics} for r in runs]}
 
 @app.post(settings.api_prefix+"/benchmarks/{experiment_id:int}/cancel",status_code=202)
 def cancel_experiment(experiment_id:int,db:Session=Depends(get_db)):
@@ -183,10 +183,14 @@ async def execute(payload:ExecutionCreate,db:Session=Depends(get_db)):
         except Exception as exc:
             last_error=exc; row.retries=attempt
     if resp is not None:
+        row.model=resp.model
         row.status="completed"; row.output_text=redact_secrets(resp.text[:settings.max_output_chars]); row.input_tokens=resp.input_tokens; row.output_tokens=resp.output_tokens; row.estimated_cost_usd=resp.estimated_cost_usd; row.latency_ms=resp.latency_ms
     else:
-        row.status="failed"; row.error=redact_secrets(str(last_error)[:4000])
+        row.status="failed"
+        row.error=str(last_error) if isinstance(last_error, ProviderError) else "Provider request failed"
     row.finished_at=dt.datetime.now(dt.timezone.utc); db.add(ExecutionLog(execution_id=row.id,level="info" if row.status=="completed" else "error",message=row.error or f"Execution {row.status}")); db.commit()
+    if resp is None:
+        raise ApiError(502, "provider_error", row.error, {"execution_id": row.id})
     return {"id":row.id,"status":row.status,"provider":row.provider,"model":row.model,"output":row.output_text,"error":row.error,"input_tokens":row.input_tokens,"output_tokens":row.output_tokens,"cost_usd":row.estimated_cost_usd,"latency_ms":row.latency_ms,"demonstration":row.provider=="mock"}
 
 @app.get(settings.api_prefix+"/executions")
@@ -238,4 +242,4 @@ def dashboard_stats(db:Session=Depends(get_db)):
     for cond in ("baseline","skill_assisted"):
         selected=[r for r in runs if r.condition==cond]
         summaries[cond]=summarize_runs([{"status":r.status,"success":r.success,"test_pass_rate":r.test_pass_rate,"input_tokens":r.input_tokens,"output_tokens":r.output_tokens,"latency_ms":r.latency_ms,"estimated_cost_usd":r.estimated_cost_usd,"retries":r.retries} for r in selected])
-    return {"total_skills":total,"benchmark_runs":len(runs),"success_rate":sum(r.success for r in runs)/len(runs),"avg_test_pass_rate":sum(r.test_pass_rate for r in runs)/len(runs),"avg_tokens":sum(r.input_tokens+r.output_tokens for r in runs)//len(runs),"avg_latency_ms":sum(r.latency_ms for r in runs)//len(runs),"avg_cost_usd":sum(r.estimated_cost_usd for r in runs)/len(runs),"conditions":summaries,"demonstration":any(r.provider=="mock" for r in runs),"message":"Metrics calculated from persisted benchmark runs."}
+    return {"total_skills":total,"benchmark_runs":len(runs),"success_rate":sum(r.success for r in runs)/len(runs),"avg_test_pass_rate":sum(r.test_pass_rate for r in runs)/len(runs),"avg_tokens":sum(r.input_tokens+r.output_tokens for r in runs)//len(runs),"avg_latency_ms":sum(r.latency_ms for r in runs)//len(runs),"avg_cost_usd":mean_cost([r.estimated_cost_usd for r in runs]),"conditions":summaries,"demonstration":any(r.provider=="mock" for r in runs),"message":"Metrics calculated from persisted benchmark runs."}

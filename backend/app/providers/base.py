@@ -27,9 +27,10 @@ class ProviderResponse:
     model: str
     input_tokens: int
     output_tokens: int
-    estimated_cost_usd: float
+    estimated_cost_usd: float | None
     latency_ms: int
     provider: str
+    rates_per_million: dict[str, float] | None = None
 
 
 class ProviderError(Exception):
